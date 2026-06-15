@@ -1,0 +1,249 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --walnut:#3D2B1F;
+    --cream:#F7F0E6;
+    --sage:#8A9E7A;
+    --terra:#C9785C;
+    --warm-gray:#A89880;
+  }
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--walnut)}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 2rem;border-bottom:1px solid rgba(61,43,31,0.12)}
+  .logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--walnut);letter-spacing:0.02em}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{text-decoration:none;font-size:0.82rem;font-weight:400;color:var(--walnut);opacity:0.65;letter-spacing:0.04em;text-transform:uppercase}
+  .nav-links a:hover{opacity:1}
+  .nav-cta{font-size:0.82rem;font-weight:500;color:var(--terra);letter-spacing:0.04em;text-transform:uppercase;cursor:pointer}
+
+  /* Hero */
+  .hero{padding:3.5rem 2rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;min-height:480px}
+  .hero-text h1{font-family:'Playfair Display',serif;font-size:4.2rem;font-weight:400;line-height:1.05;color:var(--walnut);margin-bottom:1.25rem}
+  .hero-text h1 em{color:var(--terra);font-style:italic}
+  .hero-text p{font-size:0.95rem;color:var(--walnut);opacity:0.6;line-height:1.7;max-width:320px;margin-bottom:1.75rem}
+  .btn-primary{display:inline-block;background:var(--walnut);color:var(--cream);padding:0.85rem 2rem;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;border:none;font-family:'Inter',sans-serif}
+  .btn-primary:hover{background:#2a1e15}
+  .btn-ghost{display:inline-block;border:1px solid var(--walnut);color:var(--walnut);padding:0.85rem 2rem;font-size:0.82rem;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;background:none;font-family:'Inter',sans-serif;margin-left:0.75rem}
+  .hero-visual{position:relative}
+  .hero-room{width:100%;height:360px;background:linear-gradient(160deg,#E8DDD0 0%,#D4C5B0 100%);border-radius:2px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+  .room-floor{position:absolute;bottom:0;width:100%;height:45%;background:linear-gradient(0deg,#C4A882,#D4B896)}
+  .sofa-svg{position:relative;z-index:2;margin-bottom:20px}
+  .hero-tag{position:absolute;top:1.25rem;right:1.25rem;background:var(--terra);color:var(--cream);padding:0.4rem 0.85rem;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase}
+
+  /* Stats row */
+  .stats{display:flex;gap:0;border-top:1px solid rgba(61,43,31,0.12);border-bottom:1px solid rgba(61,43,31,0.12);margin:0 2rem}
+  .stat{flex:1;padding:1.25rem 1.5rem;border-right:1px solid rgba(61,43,31,0.12)}
+  .stat:last-child{border-right:none}
+  .stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:400;color:var(--walnut)}
+  .stat-label{font-size:0.75rem;color:var(--walnut);opacity:0.5;text-transform:uppercase;letter-spacing:0.05em;margin-top:0.2rem}
+
+  /* Category strip */
+  .section-label{padding:2rem 2rem 0.75rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--warm-gray)}
+  .categories{display:flex;gap:0.6rem;padding:0 2rem 2rem;overflow:auto}
+  .cat-pill{padding:0.5rem 1.1rem;border:1px solid rgba(61,43,31,0.2);font-size:0.8rem;cursor:pointer;white-space:nowrap;transition:all 0.15s}
+  .cat-pill.active,.cat-pill:hover{background:var(--walnut);color:var(--cream);border-color:var(--walnut)}
+
+  /* Product grid */
+  .products{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(61,43,31,0.12);margin:0 2rem}
+  .product-card{border-right:1px solid rgba(61,43,31,0.12);border-bottom:1px solid rgba(61,43,31,0.12);cursor:pointer;transition:background 0.15s}
+  .product-card:nth-child(3n){border-right:none}
+  .product-card:hover{background:rgba(201,120,92,0.04)}
+  .product-img{height:200px;display:flex;align-items:center;justify-content:center;background:#EDE5D8;overflow:hidden}
+  .product-info{padding:1rem 1.25rem 1.25rem}
+  .product-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:400;margin-bottom:0.25rem}
+  .product-cat{font-size:0.72rem;color:var(--warm-gray);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.6rem}
+  .product-price{font-size:0.9rem;font-weight:500;color:var(--walnut)}
+  .product-price .old{font-size:0.78rem;color:var(--warm-gray);text-decoration:line-through;margin-left:0.4rem;font-weight:400}
+
+  /* Feature strip */
+  .feature-strip{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:2rem}
+  .feature-block{background:var(--walnut);color:var(--cream);padding:2.5rem;border-radius:2px}
+  .feature-block.light{background:rgba(138,158,122,0.15);color:var(--walnut)}
+  .feature-block h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;margin-bottom:0.75rem;line-height:1.3}
+  .feature-block p{font-size:0.85rem;line-height:1.7;opacity:0.75}
+  .feature-block .link{display:inline-block;margin-top:1.25rem;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;cursor:pointer;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+  /* Footer */
+  footer{margin:2rem;padding:1.5rem 0;border-top:1px solid rgba(61,43,31,0.12);display:flex;justify-content:space-between;align-items:center}
+  footer p{font-size:0.78rem;color:var(--warm-gray)}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:1rem;color:var(--walnut);opacity:0.4}
+</style>
+
+<nav>
+  <div class="logo">Kavia</div>
+  <ul class="nav-links">
+    <li><a href="#">Koleksi</a></li>
+    <li><a href="#">Ruang Tamu</a></li>
+    <li><a href="#">Kamar</a></li>
+    <li><a href="#">Tentang</a></li>
+  </ul>
+  <span class="nav-cta" onclick="sendPrompt('Tell me more about what pages I should add to the Kavia furniture website')">Konsultasi ↗</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <h1>Rumah yang<br><em>bercerita</em><br>tentang kamu</h1>
+    <p>Furnitur pilihan dari kayu jati dan rotan asli — dibuat tangan oleh pengrajin lokal untuk mengisi rumah dengan hangat yang sesungguhnya.</p>
+    <button class="btn-primary" onclick="sendPrompt('Show me the full product catalog for Kavia furniture')">Lihat Koleksi</button>
+    <button class="btn-ghost">Konsultasi Gratis</button>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-room">
+      <div class="room-floor"></div>
+      <svg class="sofa-svg" width="300" height="140" viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sofa body -->
+        <rect x="20" y="60" width="260" height="55" rx="6" fill="#8B6347"/>
+        <!-- Seat cushions -->
+        <rect x="30" y="55" width="110" height="38" rx="5" fill="#A07850"/>
+        <rect x="158" y="55" width="110" height="38" rx="5" fill="#A07850"/>
+        <!-- Back cushions -->
+        <rect x="28" y="20" width="108" height="40" rx="5" fill="#9B6E40"/>
+        <rect x="156" y="20" width="108" height="40" rx="5" fill="#9B6E40"/>
+        <!-- Arms -->
+        <rect x="8" y="30" width="22" height="80" rx="6" fill="#7A5535"/>
+        <rect x="270" y="30" width="22" height="80" rx="6" fill="#7A5535"/>
+        <!-- Legs -->
+        <rect x="32" y="112" width="10" height="22" rx="2" fill="#5C3D1E"/>
+        <rect x="80" y="112" width="10" height="22" rx="2" fill="#5C3D1E"/>
+        <rect x="200" y="112" width="10" height="22" rx="2" fill="#5C3D1E"/>
+        <rect x="258" y="112" width="10" height="22" rx="2" fill="#5C3D1E"/>
+        <!-- Pillow -->
+        <ellipse cx="148" cy="52" rx="14" ry="9" fill="#C9785C" opacity="0.9"/>
+      </svg>
+    </div>
+    <div class="hero-tag">New Arrival</div>
+  </div>
+</div>
+
+<div class="stats" style="margin:0 2rem">
+  <div class="stat"><div class="stat-num">1,200+</div><div class="stat-label">Produk tersedia</div></div>
+  <div class="stat"><div class="stat-num">8 th</div><div class="stat-label">Melayani pelanggan</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Bahan lokal</div></div>
+  <div class="stat"><div class="stat-num">15k+</div><div class="stat-label">Rumah bahagia</div></div>
+</div>
+
+<div class="section-label">Jelajahi koleksi</div>
+<div class="categories">
+  <div class="cat-pill active">Semua</div>
+  <div class="cat-pill">Sofa & Kursi</div>
+  <div class="cat-pill">Meja</div>
+  <div class="cat-pill">Lemari</div>
+  <div class="cat-pill">Rak & Dekorasi</div>
+  <div class="cat-pill">Kamar Tidur</div>
+  <div class="cat-pill">Ruang Makan</div>
+</div>
+
+<div class="products">
+  <!-- Card 1 -->
+  <div class="product-card">
+    <div class="product-img">
+      <svg width="160" height="130" viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+        <!-- Armchair -->
+        <rect x="15" y="55" width="130" height="45" rx="5" fill="#9B6E40"/>
+        <rect x="22" y="45" width="116" height="20" rx="4" fill="#A07850"/>
+        <rect x="8" y="40" width="18" height="58" rx="5" fill="#7A5535"/>
+        <rect x="134" y="40" width="18" height="58" rx="5" fill="#7A5535"/>
+        <rect x="28" y="97" width="8" height="18" rx="2" fill="#5C3D1E"/>
+        <rect x="56" y="97" width="8" height="18" rx="2" fill="#5C3D1E"/>
+        <rect x="92" y="97" width="8" height="18" rx="2" fill="#5C3D1E"/>
+        <rect x="122" y="97" width="8" height="18" rx="2" fill="#5C3D1E"/>
+        <!-- back cushion -->
+        <rect x="20" y="20" width="120" height="28" rx="4" fill="#8B6040"/>
+        <!-- pillow -->
+        <ellipse cx="80" cy="56" rx="22" ry="7" fill="#C9785C" opacity="0.85"/>
+      </svg>
+    </div>
+    <div class="product-info">
+      <div class="product-cat">Kursi</div>
+      <div class="product-name">Kursi Jati Malang</div>
+      <div class="product-price">Rp 2.850.000 <span class="old">Rp 3.200.000</span></div>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="product-card">
+    <div class="product-img">
+      <svg width="160" height="130" viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+        <!-- Coffee table -->
+        <rect x="15" y="55" width="130" height="12" rx="3" fill="#8B6347"/>
+        <rect x="20" y="67" width="4" height="35" rx="2" fill="#7A5535"/>
+        <rect x="60" y="67" width="4" height="35" rx="2" fill="#7A5535"/>
+        <rect x="95" y="67" width="4" height="35" rx="2" fill="#7A5535"/>
+        <rect x="136" y="67" width="4" height="35" rx="2" fill="#7A5535"/>
+        <!-- shelf -->
+        <rect x="22" y="88" width="116" height="8" rx="2" fill="#A07850" opacity="0.6"/>
+        <!-- top decor -->
+        <ellipse cx="55" cy="52" rx="12" ry="5" fill="#C9785C" opacity="0.7"/>
+        <rect x="88" y="42" width="18" height="14" rx="2" fill="#8A9E7A" opacity="0.8"/>
+      </svg>
+    </div>
+    <div class="product-info">
+      <div class="product-cat">Meja</div>
+      <div class="product-name">Meja Tamu Rotan</div>
+      <div class="product-price">Rp 1.450.000</div>
+    </div>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="product-card">
+    <div class="product-img" style="background:#E0D8CC">
+      <svg width="160" height="130" viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bookshelf -->
+        <rect x="30" y="15" width="100" height="100" rx="3" fill="#8B6347"/>
+        <rect x="35" y="20" width="90" height="5" rx="1" fill="#7A5535"/>
+        <rect x="35" y="44" width="90" height="5" rx="1" fill="#7A5535"/>
+        <rect x="35" y="68" width="90" height="5" rx="1" fill="#7A5535"/>
+        <rect x="35" y="92" width="90" height="5" rx="1" fill="#7A5535"/>
+        <!-- books row 1 -->
+        <rect x="38" y="25" width="8" height="19" fill="#C9785C"/>
+        <rect x="48" y="27" width="6" height="17" fill="#8A9E7A"/>
+        <rect x="56" y="23" width="9" height="21" fill="#A07850"/>
+        <rect x="68" y="26" width="7" height="18" fill="#C9785C" opacity="0.7"/>
+        <rect x="77" y="25" width="8" height="19" fill="#7A5535"/>
+        <!-- books row 2 -->
+        <rect x="38" y="49" width="7" height="19" fill="#8A9E7A"/>
+        <rect x="47" y="51" width="9" height="17" fill="#A07850"/>
+        <rect x="58" y="48" width="6" height="21" fill="#C9785C"/>
+        <rect x="66" y="50" width="8" height="19" fill="#8B6347" opacity="0.5"/>
+        <rect x="76" y="49" width="7" height="19" fill="#8A9E7A" opacity="0.8"/>
+        <!-- small plant -->
+        <ellipse cx="105" cy="58" rx="10" ry="8" fill="#8A9E7A" opacity="0.9"/>
+        <rect x="103" y="63" width="4" height="8" rx="1" fill="#7A5535"/>
+      </svg>
+    </div>
+    <div class="product-info">
+      <div class="product-cat">Rak</div>
+      <div class="product-name">Rak Buku Minimalis</div>
+      <div class="product-price">Rp 1.890.000</div>
+    </div>
+  </div>
+</div>
+
+<div class="feature-strip">
+  <div class="feature-block">
+    <h3>Pengrajin lokal,<br>kualitas dunia</h3>
+    <p>Setiap produk kami dibuat oleh tangan pengrajin terampil dari Jepara dan Cirebon — mewarisi teknik turun-temurun yang menghasilkan furnitur tahan puluhan tahun.</p>
+    <span class="link" onclick="sendPrompt('Tell me about the craftsmanship and materials used by Kavia furniture')">Pelajari lebih lanjut</span>
+  </div>
+  <div class="feature-block light">
+    <h3>Konsultasi desain gratis</h3>
+    <p>Tidak yakin mana yang cocok untuk ruangan kamu? Tim desainer kami siap membantu secara online maupun kunjungan langsung ke rumah kamu di Tangerang dan sekitarnya.</p>
+    <span class="link" onclick="sendPrompt('How does the free design consultation service at Kavia work?')">Jadwalkan sekarang</span>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Kavia. Jl. Raya Serpong, Tangerang, Banten.</p>
+  <div class="footer-logo">Kavia</div>
+  <p>WhatsApp: 0812-3456-7890</p>
+</footer>
+
+<script>
+document.querySelectorAll('.cat-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+  });
+});
+</script>
